@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--navy:#0a1628;--navy2:#0f2044;--gold:#c9953a;--gold2:#e8b86d;--cream:#faf8f4;--white:#ffffff;
+--gray1:#f5f3ef;--gray2:#e8e5df;--gray3:#b8b4ac;--gray4:#6b6760;--gray5:#3a3835;
+--teal:#1a7a6e;--teal2:#2ba898;--coral:#d4573a;--blue:#1e6ab5;
+--shadow:0 4px 24px rgba(10,22,40,0.12);--shadow2:0 8px 48px rgba(10,22,40,0.18);
+--radius:12px;--radius2:20px;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--navy);min-height:100vh;overflow-x:hidden}
+
+/* NAV */
+nav{background:var(--navy);padding:0 48px;display:flex;align-items:center;justify-content:space-between;height:68px;position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(201,149,58,0.2)}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--navy);font-weight:700}
+.logo-text{font-family:'Playfair Display',serif;font-size:22px;color:var(--white);font-weight:600;letter-spacing:-0.3px}
+.logo-text span{color:var(--gold2)}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-link{color:rgba(255,255,255,0.75);font-size:14px;font-weight:500;cursor:pointer;transition:color 0.2s;text-decoration:none}
+.nav-link:hover{color:var(--gold2)}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.btn-nav{padding:8px 20px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;transition:all 0.2s;border:none;font-family:'DM Sans',sans-serif}
+.btn-ghost{background:transparent;color:rgba(255,255,255,0.8);border:1px solid rgba(255,255,255,0.2)}
+.btn-ghost:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.4)}
+.btn-gold{background:var(--gold);color:var(--navy);font-weight:600}
+.btn-gold:hover{background:var(--gold2)}
+
+/* HERO */
+.hero{background:var(--navy);padding:80px 48px 0;position:relative;overflow:hidden;min-height:580px}
+.hero-bg{position:absolute;inset:0;opacity:0.04;background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.hero-content{position:relative;z-index:1;max-width:680px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(201,149,58,0.15);border:1px solid rgba(201,149,58,0.3);border-radius:100px;padding:6px 16px;margin-bottom:24px}
+.hero-badge span{font-size:12px;color:var(--gold2);font-weight:500;letter-spacing:0.5px;text-transform:uppercase}
+.hero-badge i{color:var(--gold);font-size:14px}
+h1.hero-title{font-family:'Playfair Display',serif;font-size:54px;color:var(--white);line-height:1.1;font-weight:700;margin-bottom:20px;letter-spacing:-1px}
+h1.hero-title em{color:var(--gold2);font-style:normal}
+.hero-subtitle{font-size:17px;color:rgba(255,255,255,0.65);line-height:1.7;max-width:520px;margin-bottom:36px}
+
+/* SEARCH BOX */
+.search-box{background:var(--white);border-radius:var(--radius2);padding:6px 6px 6px 24px;display:flex;align-items:center;gap:12px;box-shadow:0 16px 48px rgba(0,0,0,0.35);margin-bottom:-28px;position:relative;z-index:2}
+.search-input-wrap{flex:1}
+.search-input{border:none;outline:none;font-family:'DM Sans',sans-serif;font-size:15px;color:var(--navy);width:100%;background:transparent;font-weight:400}
+.search-input::placeholder{color:var(--gray3)}
+.search-divider{width:1px;height:36px;background:var(--gray2)}
+.search-field{display:flex;flex-direction:column;gap:2px;padding:4px 16px;cursor:pointer;border-radius:8px;transition:background 0.15s;min-width:120px}
+.search-field:hover{background:var(--gray1)}
+.search-label{font-size:10px;color:var(--gray3);font-weight:600;letter-spacing:0.8px;text-transform:uppercase}
+.search-value{font-size:14px;color:var(--navy);font-weight:500}
+.search-value.placeholder{color:var(--gray3);font-weight:400}
+.btn-search{background:var(--gold);color:var(--navy);border:none;padding:14px 28px;border-radius:14px;font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px;font-family:'DM Sans',sans-serif;transition:all 0.2s;white-space:nowrap}
+.btn-search:hover{background:var(--gold2);transform:translateY(-1px)}
+.btn-search i{font-size:18px}
+
+/* WAVE DIVIDER */
+.wave{display:block;width:100%;height:60px;overflow:hidden;background:var(--cream);margin-top:28px}
+
+/* STATS */
+.stats-bar{background:var(--white);border-bottom:1px solid var(--gray2);padding:20px 48px;display:flex;gap:48px;align-items:center}
+.stat{display:flex;align-items:center;gap:12px}
+.stat-num{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--navy)}
+.stat-label{font-size:13px;color:var(--gray4);line-height:1.4;max-width:100px}
+.stat-divider{width:1px;height:40px;background:var(--gray2)}
+
+/* EVENT TYPES */
+.section{padding:64px 48px}
+.section-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:36px}
+.section-title{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--navy);line-height:1.2}
+.section-title span{color:var(--gold)}
+.section-subtitle{font-size:15px;color:var(--gray4);margin-top:8px;max-width:480px}
+.see-all{font-size:14px;color:var(--teal);font-weight:600;cursor:pointer;display:flex;align-items:center;gap:4px;text-decoration:none}
+.see-all:hover{color:var(--teal2)}
+
+.event-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.event-card{background:var(--white);border-radius:var(--radius2);overflow:hidden;cursor:pointer;transition:all 0.25s;border:1px solid var(--gray2);position:relative;group}
+.event-card:hover{transform:translateY(-4px);box-shadow:var(--shadow2);border-color:transparent}
+.event-card-img{height:160px;display:flex;align-items:center;justify-content:center;font-size:52px;position:relative;overflow:hidden}
+.ec-romantic{background:linear-gradient(135deg,#fce4d6,#f9c0c8)}
+.ec-wedding{background:linear-gradient(135deg,#e8e0f5,#d4c5f0)}
+.ec-corporate{background:linear-gradient(135deg,#d0e8f7,#b8d4ed)}
+.ec-birthday{background:linear-gradient(135deg,#fef0c0,#fde08a)}
+.ec-travel{background:linear-gradient(135deg,#c8efdf,#a3dfc0)}
+.ec-social{background:linear-gradient(135deg,#fdd8d0,#fbb5a0)}
+.ec-outdoor{background:linear-gradient(135deg,#d4edd4,#aed9ae)}
+.ec-kids{background:linear-gradient(135deg,#fde8f8,#f8c8f0)}
+.event-card-body{padding:16px 20px 20px}
+.event-card-type{font-size:11px;color:var(--gray3);font-weight:600;letter-spacing:0.6px;text-transform:uppercase;margin-bottom:4px}
+.event-card-name{font-size:16px;font-weight:600;color:var(--navy);margin-bottom:6px}
+.event-card-desc{font-size:13px;color:var(--gray4);line-height:1.5}
+.event-card-badge{position:absolute;top:12px;right:12px;background:rgba(10,22,40,0.85);color:var(--white);font-size:11px;font-weight:600;padding:4px 10px;border-radius:100px;backdrop-filter:blur(8px)}
+
+/* HOW IT WORKS */
+.hiw-section{background:var(--navy);padding:72px 48px;position:relative;overflow:hidden}
+.hiw-section::before{content:'';position:absolute;top:-100px;right:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(201,149,58,0.08) 0%,transparent 70%);pointer-events:none}
+.hiw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px}
+.hiw-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:var(--radius2);padding:32px;position:relative;overflow:hidden;transition:all 0.25s}
+.hiw-card:hover{background:rgba(255,255,255,0.07);border-color:rgba(201,149,58,0.25);transform:translateY(-2px)}
+.hiw-num{font-family:'Playfair Display',serif;font-size:64px;font-weight:700;color:rgba(201,149,58,0.12);line-height:1;margin-bottom:20px;letter-spacing:-2px}
+.hiw-icon{width:48px;height:48px;background:rgba(201,149,58,0.15);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.hiw-icon i{font-size:24px;color:var(--gold2)}
+.hiw-title{font-size:18px;font-weight:600;color:var(--white);margin-bottom:10px}
+.hiw-desc{font-size:14px;color:rgba(255,255,255,0.55);line-height:1.7}
+
+/* PLANNER MODAL */
+.planner-section{padding:64px 48px;background:var(--gray1)}
+.planner-wrap{background:var(--white);border-radius:24px;overflow:hidden;box-shadow:var(--shadow2);display:grid;grid-template-columns:380px 1fr}
+.planner-sidebar{background:var(--navy);padding:40px 32px;display:flex;flex-direction:column;gap:0}
+.sidebar-title{font-family:'Playfair Display',serif;font-size:24px;color:var(--white);font-weight:700;margin-bottom:8px}
+.sidebar-sub{font-size:14px;color:rgba(255,255,255,0.5);margin-bottom:32px;line-height:1.6}
+.form-group{margin-bottom:20px}
+.form-label{font-size:12px;color:rgba(255,255,255,0.5);font-weight:600;letter-spacing:0.6px;text-transform:uppercase;margin-bottom:8px;display:block}
+.form-input,.form-select{width:100%;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:12px 16px;color:var(--white);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:border 0.2s;appearance:none}
+.form-input::placeholder{color:rgba(255,255,255,0.3)}
+.form-input:focus,.form-select:focus{border-color:rgba(201,149,58,0.5)}
+.form-select option{color:var(--navy);background:var(--white)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tags-wrap{display:flex;flex-wrap:wrap;gap:8px}
+.tag{padding:6px 14px;border-radius:100px;border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.6);font-size:12px;font-weight:500;cursor:pointer;transition:all 0.2s}
+.tag.active,.tag:hover{background:rgba(201,149,58,0.2);border-color:rgba(201,149,58,0.5);color:var(--gold2)}
+.btn-plan{width:100%;background:var(--gold);color:var(--navy);border:none;border-radius:12px;padding:16px;font-size:15px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:auto;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:10px}
+.btn-plan:hover{background:var(--gold2);transform:translateY(-1px)}
+.btn-plan i{font-size:18px}
+
+/* RESULTS PANEL */
+.results-panel{padding:32px;overflow-y:auto;max-height:680px}
+.results-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.results-title{font-size:18px;font-weight:600;color:var(--navy)}
+.weather-chip{display:flex;align-items:center;gap:8px;background:var(--gray1);border-radius:100px;padding:8px 16px}
+.weather-icon{font-size:20px}
+.weather-info{font-size:13px;color:var(--gray4);font-weight:500}
+.weather-temp{font-weight:700;color:var(--navy)}
+
+.itinerary{display:flex;flex-direction:column;gap:0}
+.day-header{font-size:12px;color:var(--gold);font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:20px 0 12px;border-top:1px solid var(--gray2);margin-top:8px}
+.day-header:first-child{border-top:none;padding-top:0;margin-top:0}
+.step{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--gray1);position:relative}
+.step:last-child{border-bottom:none}
+.step-timeline{display:flex;flex-direction:column;align-items:center;min-width:44px}
+.step-time{font-size:11px;color:var(--gray3);font-weight:600;white-space:nowrap}
+.step-dot{width:10px;height:10px;border-radius:50%;background:var(--gold);margin:6px 0;flex-shrink:0}
+.step-dot.alt{background:var(--teal)}
+.step-dot.food{background:var(--coral)}
+.step-line{flex:1;width:1px;background:var(--gray2);min-height:20px}
+.step-content{flex:1}
+.step-venue{display:flex;align-items:flex-start;gap:12px;background:var(--gray1);border-radius:14px;padding:14px;cursor:pointer;transition:all 0.2s;border:1px solid transparent}
+.step-venue:hover{border-color:var(--gold);background:rgba(201,149,58,0.05)}
+.venue-img{width:56px;height:56px;border-radius:10px;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.v-romantic{background:linear-gradient(135deg,#fce4d6,#f9c0c8)}
+.v-resto{background:linear-gradient(135deg,#fef0c0,#fde08a)}
+.v-park{background:linear-gradient(135deg,#c8efdf,#a3dfc0)}
+.v-hotel{background:linear-gradient(135deg,#d0e8f7,#b8d4ed)}
+.v-wine{background:linear-gradient(135deg,#e8e0f5,#d4c5f0)}
+.v-spa{background:linear-gradient(135deg,#fdd8d0,#fbb5a0)}
+.venue-info{flex:1}
+.venue-name{font-size:14px;font-weight:600;color:var(--navy);margin-bottom:3px}
+.venue-type{font-size:12px;color:var(--gray4);margin-bottom:6px}
+.venue-meta{display:flex;align-items:center;gap:12px}
+.venue-rating{display:flex;align-items:center;gap:3px;font-size:12px;color:var(--navy);font-weight:600}
+.venue-rating i{color:#f4b942;font-size:12px}
+.venue-price{font-size:12px;color:var(--gray4)}
+.venue-dist{font-size:12px;color:var(--teal);display:flex;align-items:center;gap:3px}
+.step-action{display:flex;align-items:center;gap:8px;margin-top:10px}
+.btn-book{padding:7px 16px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;transition:all 0.2s;display:flex;align-items:center;gap:5px}
+.btn-book-primary{background:var(--teal);color:var(--white)}
+.btn-book-primary:hover{background:var(--teal2)}
+.btn-book-alt{background:transparent;color:var(--gray4);border:1px solid var(--gray2)}
+.btn-book-alt:hover{border-color:var(--navy);color:var(--navy)}
+.weather-alert{background:#fff8e1;border:1px solid #f4c842;border-radius:10px;padding:12px 16px;display:flex;align-items:flex-start;gap:10px;margin:12px 0;font-size:13px;color:#7a6000}
+.weather-alert i{color:#f4b942;font-size:16px;flex-shrink:0;margin-top:1px}
+
+/* VENUES GRID */
+.venues-section{padding:64px 48px}
+.venue-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.venue-card{background:var(--white);border-radius:var(--radius2);overflow:hidden;border:1px solid var(--gray2);cursor:pointer;transition:all 0.25s}
+.venue-card:hover{transform:translateY(-4px);box-shadow:var(--shadow2);border-color:transparent}
+.venue-card-img{height:200px;display:flex;align-items:center;justify-content:center;font-size:64px;position:relative}
+.vc1{background:linear-gradient(135deg,#e8f4fd,#cde8f7)}
+.vc2{background:linear-gradient(135deg,#fce4d6,#f9c0c8)}
+.vc3{background:linear-gradient(135deg,#e8e0f5,#d4c5f0)}
+.vc4{background:linear-gradient(135deg,#c8efdf,#a3dfc0)}
+.vc5{background:linear-gradient(135deg,#fef0c0,#fde08a)}
+.vc6{background:linear-gradient(135deg,#fdd8d0,#fbb5a0)}
+.venue-card-tag{position:absolute;bottom:12px;left:12px;background:rgba(10,22,40,0.85);color:var(--white);font-size:11px;font-weight:600;padding:4px 10px;border-radius:100px}
+.venue-card-body{padding:20px}
+.venue-card-name{font-size:16px;font-weight:600;color:var(--navy);margin-bottom:4px}
+.venue-card-loc{font-size:13px;color:var(--gray4);display:flex;align-items:center;gap:4px;margin-bottom:10px}
+.venue-card-loc i{font-size:14px}
+.venue-card-stars{display:flex;gap:2px;margin-bottom:8px}
+.venue-card-stars i{color:#f4b942;font-size:13px}
+.venue-card-footer{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--gray2)}
+.venue-card-price{font-size:13px;color:var(--gray4)}
+.venue-card-price strong{font-size:16px;color:var(--navy);font-weight:700}
+.btn-sm{padding:8px 18px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;background:var(--teal);color:var(--white);transition:all 0.2s}
+.btn-sm:hover{background:var(--teal2)}
+
+/* TESTIMONIALS */
+.testimonials{padding:64px 48px;background:var(--white)}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.test-card{background:var(--gray1);border-radius:var(--radius2);padding:28px;border:1px solid var(--gray2);transition:all 0.2s}
+.test-card:hover{box-shadow:var(--shadow);border-color:var(--gray3)}
+.test-stars{display:flex;gap:3px;margin-bottom:16px}
+.test-stars i{color:#f4b942;font-size:14px}
+.test-text{font-size:15px;color:var(--gray5);line-height:1.7;margin-bottom:20px;font-style:italic}
+.test-author{display:flex;align-items:center;gap:12px}
+.test-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--white);flex-shrink:0}
+.ta1{background:var(--coral)}
+.ta2{background:var(--teal)}
+.ta3{background:var(--blue)}
+.test-name{font-size:14px;font-weight:600;color:var(--navy)}
+.test-event{font-size:12px;color:var(--gray3);margin-top:2px}
+
+/* CTA */
+.cta-section{background:linear-gradient(135deg,var(--navy) 0%,#0f2d5a 100%);padding:80px 48px;text-align:center;position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(201,149,58,0.1) 0%,transparent 70%)}
+.cta-title{font-family:'Playfair Display',serif;font-size:42px;color:var(--white);font-weight:700;margin-bottom:16px;position:relative}
+.cta-title em{color:var(--gold2);font-style:normal}
+.cta-sub{font-size:17px;color:rgba(255,255,255,0.6);max-width:480px;margin:0 auto 36px;line-height:1.6;position:relative}
+.cta-actions{display:flex;align-items:center;justify-content:center;gap:16px;position:relative}
+.btn-large{padding:16px 40px;border-radius:12px;font-size:16px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;border:none;display:inline-flex;align-items:center;gap:10px}
+.btn-large-gold{background:var(--gold);color:var(--navy)}
+.btn-large-gold:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-large-outline{background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,0.3)}
+.btn-large-outline:hover{border-color:rgba(255,255,255,0.6);background:rgba(255,255,255,0.05)}
+
+/* FOOTER */
+footer{background:var(--navy2);padding:48px 48px 32px;border-top:1px solid rgba(255,255,255,0.06)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:40px}
+.footer-brand p{font-size:14px;color:rgba(255,255,255,0.4);line-height:1.7;max-width:260px;margin-top:12px}
+.footer-col h4{font-size:12px;color:rgba(255,255,255,0.4);font-weight:600;letter-spacing:0.8px;text-transform:uppercase;margin-bottom:16px}
+.footer-link{display:block;font-size:14px;color:rgba(255,255,255,0.55);text-decoration:none;margin-bottom:10px;transition:color 0.2s}
+.footer-link:hover{color:var(--gold2)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.06);padding-top:24px;display:flex;align-items:center;justify-content:space-between}
+.footer-bottom p{font-size:13px;color:rgba(255,255,255,0.3)}
+.footer-socials{display:flex;gap:12px}
+.social-btn{width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background 0.2s}
+.social-btn:hover{background:rgba(201,149,58,0.2)}
+.social-btn i{font-size:16px;color:rgba(255,255,255,0.5)}
+
+/* AI BADGE */
+.ai-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(201,149,58,0.1);border:1px solid rgba(201,149,58,0.25);border-radius:100px;padding:5px 14px 5px 8px;margin-bottom:16px}
+.ai-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.6;transform:scale(0.85)}}
+.ai-badge span{font-size:12px;color:var(--gold2);font-weight:600;letter-spacing:0.3px}
+
+/* FEATURE PILLS */
+.feature-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:100px;padding:6px 14px;font-size:12px;color:rgba(255,255,255,0.65);font-weight:500}
+.pill i{font-size:13px;color:var(--gold2)}
+
+/* ACTIVE NAV */
+.active-page{color:var(--gold2) !important}
+
+/* SMOOTH SCROLL */
+html{scroll-behavior:smooth}
+
+/* SCROLLBAR */
+.results-panel::-webkit-scrollbar{width:4px}
+.results-panel::-webkit-scrollbar-track{background:transparent}
+.results-panel::-webkit-scrollbar-thumb{background:var(--gray2);border-radius:2px}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">✦</div>
+    <div class="logo-text">Spark<span>Ai</span></div>
+  </div>
+  <div class="nav-links">
+    <a class="nav-link active-page" href="#">Discover</a>
+    <a class="nav-link" href="#">Events</a>
+    <a class="nav-link" href="#">Venues</a>
+    <a class="nav-link" href="#">Corporate</a>
+    <a class="nav-link" href="#">Pricing</a>
+  </div>
+  <div class="nav-actions">
+    <button class="btn-nav btn-ghost">Sign in</button>
+    <button class="btn-nav btn-gold">Get started free</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <i class="ti ti-sparkles"></i>
+      <span>AI-Powered Event Intelligence</span>
+    </div>
+    <h1 class="hero-title">Plan <em>extraordinary</em><br>events, effortlessly</h1>
+    <p class="hero-subtitle">From intimate dates to grand weddings — SparkAi crafts personalized, weather-aware itineraries with curated venues, real-time booking, and step-by-step guidance.</p>
+    <div class="feature-pills">
+      <div class="pill"><i class="ti ti-cloud-rain"></i> Live weather integration</div>
+      <div class="pill"><i class="ti ti-map-pin"></i> Curated local venues</div>
+      <div class="pill"><i class="ti ti-calendar-check"></i> Instant booking</div>
+      <div class="pill"><i class="ti ti-robot"></i> AI itinerary builder</div>
+    </div>
+  </div>
+
+  <!-- SEARCH BAR -->
+  <div class="search-box" style="margin-top:40px">
+    <i class="ti ti-sparkles" style="font-size:22px;color:var(--gold);flex-shrink:0"></i>
+    <input class="search-input" placeholder="Tell SparkAi what you're planning... (e.g. romantic anniversary dinner for 2 in New York)">
+    <div class="search-divider"></div>
+    <div class="search-field">
+      <span class="search-label">Event type</span>
+      <span class="search-value placeholder">Any event</span>
+    </div>
+    <div class="search-divider"></div>
+    <div class="search-field">
+      <span class="search-label">Date</span>
+      <span class="search-value placeholder">Pick a date</span>
+    </div>
+    <div class="search-divider"></div>
+    <div class="search-field">
+      <span class="search-label">Guests</span>
+      <span class="search-value placeholder">Add guests</span>
+    </div>
+    <button class="btn-search"><i class="ti ti-wand"></i> Plan with AI</button>
+  </div>
+  <div class="wave">
+    <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="display:block;width:100%;height:100%">
+      <path d="M0,30 C360,60 720,0 1080,30 C1260,45 1380,38 1440,30 L1440,60 L0,60 Z" fill="#faf8f4"/>
+    </svg>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-num">94K+</div>
+    <div class="stat-label">Events planned this year</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat">
+    <div class="stat-num">12K+</div>
+    <div class="stat-label">Curated venues worldwide</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat">
+    <div class="stat-num">4.9★</div>
+    <div class="stat-label">Average user rating</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat">
+    <div class="stat-num">98%</div>
+    <div class="stat-label">Weather accuracy rate</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat">
+    <div class="stat-num">180+</div>
+    <div class="stat-label">Cities & destinations</div>
+  </div>
+</div>
+
+<!-- EVENT TYPES -->
+<section class="section">
+  <div class="section-header">
+    <div>
+      <div class="section-title">What are you <span>planning?</span></div>
+      <div class="section-subtitle">Choose your event type and let SparkAi build the perfect experience around it.</div>
+    </div>
+    <a class="see-all" href="#">View all types <i class="ti ti-arrow-right"></i></a>
+  </div>
+  <div class="event-grid">
+    <div class="event-card">
+      <div class="event-card-img ec-romantic">🌹</div>
+      <div class="event-card-badge">Most popular</div>
+      <div class="event-card-body">
+        <div class="event-card-type">Romance</div>
+        <div class="event-card-name">Date Night</div>
+        <div class="event-card-desc">Candle-lit dinners, rooftop bars, sunset walks — every detail curated for two.</div>
+      </div>
+    </div>
+    <div class="event-card">
+      <div class="event-card-img ec-wedding">💍</div>
+      <div class="event-card-body">
+        <div class="event-card-type">Celebration</div>
+        <div class="event-card-name">Wedding & Engagement</div>
+        <div class="event-card-desc">From venues to vows — full wedding planning with vendor coordination.</div>
+      </div>
+    </div>
+    <div class="event-card">
+      <div class="event-card-img ec-corporate">🏢</div>
+      <div class="event-card-body">
+        <div class="event-card-type">Business</div>
+        <div class="event-card-name">Corporate Events</div>
+        <div class="event-card-desc">Conferences, team retreats, product launches — professional planning at scale.</div>
+      </div>
+    </div>
+    <div class="event-card">
+      <div class="event-card-img ec-birthday">🎂</div>
+      <div class="event-card-body">
+        <div class="event-card-type">Celebration</div>
+        <div class="event-card-name">Birthday Parties</div>
+        <div class="event-card-desc">Milestone birthdays with custom themes, guest experiences, and surprise moments.</div>
+      </div>
+    </div>
+    <div class="event-card">
+      <div class="event-card-img ec-travel">✈️</div>
+      <div class="event-card-badge">Trending</div>
+      <div class="event-card-body">
+        <div class="event-card-type">Adventure</div>
+        <div class="event-card-name">Group Travel</div>
+        <div class="event-card-desc">Coordinate group trips with synchronized itineraries, bookings, and budgets.</div>
+      </div>
+    </div>
+    <div class="event-card">
+      <div class="event-card-img ec-social">🥂</div>
+      <div class="event-card-body">
+        <div class="event-card-type">Social</div>
+        <div class="event-card-name">Social Gatherings</div>
+        <div class="event-card-desc">Dinner parties, game nights, happy hours — effortless hosting for any crowd.</div>
+      </div>
+    </div>
+    <div class="event-card">
+      <div class="event-card-img ec-outdoor">🌿</div>
+      <div class="event-card-body">
+        <div class="event-card-type">Outdoor</div>
+        <div class="event-card-name">Outdoor & Adventure</div>
+        <div class="event-card-desc">Hikes, picnics, beach days — weather-optimized outdoor planning.</div>
+      </div>
+    </div>
+    <div class="event-card">
+      <div class="event-card-img ec-kids">🎉</div>
+      <div class="event-card-body">
+        <div class="event-card-type">Family</div>
+        <div class="event-card-name">Kids & Family</div>
+        <div class="event-card-desc">Family-friendly venues, activities, and entertainment for all ages.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="hiw-section">
+  <div style="max-width:580px">
+    <div class="ai-badge">
+      <div class="ai-dot"></div>
+      <span>How SparkAi works</span>
+    </div>
+    <div class="section-title" style="color:var(--white);font-family:'Playfair Display',serif;font-size:36px">From idea to <span style="color:var(--gold2)">unforgettable</span><br>in minutes</div>
+    <div class="section-subtitle" style="color:rgba(255,255,255,0.5);margin-top:12px">Our AI engine analyzes weather, location, preferences, and budget to craft the perfect event plan — then books it all for you.</div>
+  </div>
+  <div class="hiw-grid">
+    <div class="hiw-card">
+      <div class="hiw-num">01</div>
+      <div class="hiw-icon"><i class="ti ti-adjustments-horizontal" aria-hidden="true"></i></div>
+      <div class="hiw-title">Smart Scheduling</div>
+      <div class="hiw-desc">Define your date, time, guest count, and budget. SparkAi maps the logistical framework and checks real-time weather forecasts for your chosen date and location.</div>
+    </div>
+    <div class="hiw-card">
+      <div class="hiw-num">02</div>
+      <div class="hiw-icon"><i class="ti ti-map-2" aria-hidden="true"></i></div>
+      <div class="hiw-title">Curated Venues</div>
+      <div class="hiw-desc">Get AI-driven venue recommendations tailored to your group's interests, dietary needs, and style preferences — with ratings, pricing, and distance built in.</div>
+    </div>
+    <div class="hiw-card">
+      <div class="hiw-num">03</div>
+      <div class="hiw-icon"><i class="ti ti-bolt" aria-hidden="true"></i></div>
+      <div class="hiw-title">Instant Bookings</div>
+      <div class="hiw-desc">Seamlessly transition from plan to action with integrated booking and reservation links. One-click confirmation for restaurants, venues, hotels, and experiences.</div>
+    </div>
+  </div>
+</section>
+
+<!-- AI PLANNER -->
+<section class="planner-section">
+  <div class="section-header">
+    <div>
+      <div class="section-title">AI <span>Itinerary Builder</span></div>
+      <div class="section-subtitle">See SparkAi in action — fill in your details and watch it generate a complete, weather-aware event plan.</div>
+    </div>
+  </div>
+  <div class="planner-wrap">
+    <!-- SIDEBAR FORM -->
+    <div class="planner-sidebar">
+      <div class="sidebar-title">Plan Your Event</div>
+      <div class="sidebar-sub">Tell SparkAi what you have in mind and we'll handle everything else.</div>
+      <div class="form-group">
+        <label class="form-label">Event type</label>
+        <select class="form-select">
+          <option>Romantic Date Night</option>
+          <option>Wedding / Engagement</option>
+          <option>Birthday Party</option>
+          <option>Corporate Event</option>
+          <option>Group Travel</option>
+          <option>Family Gathering</option>
+          <option>Social Party</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Location</label>
+        <input class="form-input" type="text" value="New York City, NY" placeholder="City, neighborhood or venue">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Date</label>
+          <input class="form-input" type="date" value="2026-06-14">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Guests</label>
+          <input class="form-input" type="number" value="2" min="1" placeholder="2">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Budget per person</label>
+        <select class="form-select">
+          <option>Budget ($25–$75)</option>
+          <option selected>Mid-range ($75–$200)</option>
+          <option>Premium ($200–$500)</option>
+          <option>Luxury ($500+)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Vibe / preferences</label>
+        <div class="tags-wrap">
+          <div class="tag active">Romantic</div>
+          <div class="tag active">Outdoor</div>
+          <div class="tag">Adventurous</div>
+          <div class="tag">Fine dining</div>
+          <div class="tag">Cultural</div>
+          <div class="tag">Relaxing</div>
+          <div class="tag">Nightlife</div>
+        </div>
+      </div>
+      <div class="form-group" style="margin-top:auto;padding-top:20px">
+        <label class="form-label">Dietary needs</label>
+        <select class="form-select">
+          <option>No restrictions</option>
+          <option>Vegetarian</option>
+          <option>Vegan</option>
+          <option>Gluten-free</option>
+          <option>Halal</option>
+          <option>Kosher</option>
+        </select>
+      </div>
+      <button class="btn-plan" style="margin-top:24px"><i class="ti ti-sparkles"></i> Generate Itinerary</button>
+    </div>
+
+    <!-- RESULTS PANEL -->
+    <div class="results-panel">
+      <div class="results-header">
+        <div class="results-title">✦ Your AI-crafted plan — New York City</div>
+        <div class="weather-chip">
+          <span class="weather-icon">🌤</span>
+          <div class="weather-info">Jun 14 · <span class="weather-temp">74°F</span> · Partly cloudy</div>
+        </div>
+      </div>
+
+      <div class="itinerary">
+        <div class="day-header"><i class="ti ti-sun" style="vertical-align:-2px;margin-right:6px"></i>Afternoon — Setting the Scene</div>
+
+        <div class="step">
+          <div class="step-timeline">
+            <span class="step-time">3:30 PM</span>
+            <div class="step-dot"></div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-content">
+            <div style="font-size:12px;color:var(--gray3);margin-bottom:8px;display:flex;align-items:center;gap:5px"><i class="ti ti-walk" style="font-size:13px"></i> Start here — Arrive & Freshen Up</div>
+            <div class="step-venue">
+              <div class="venue-img v-hotel">🏨</div>
+              <div class="venue-info">
+                <div class="venue-name">The Standard, High Line</div>
+                <div class="venue-type">Boutique Hotel · Meatpacking District</div>
+                <div class="venue-meta">
+                  <span class="venue-rating"><i class="ti ti-star-filled"></i> 4.7</span>
+                  <span class="venue-price">$$$ · From $289/night</span>
+                  <span class="venue-dist"><i class="ti ti-map-pin"></i> 0.2 mi from High Line</span>
+                </div>
+              </div>
+            </div>
+            <div class="step-action">
+              <button class="btn-book btn-book-primary"><i class="ti ti-calendar-plus"></i> Book room</button>
+              <button class="btn-book btn-book-alt"><i class="ti ti-map" style="font-size:11px"></i> View on map</button>
+              <button class="btn-book btn-book-alt"><i class="ti ti-heart"></i> Save</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-timeline">
+            <span class="step-time">4:30 PM</span>
+            <div class="step-dot alt"></div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-content">
+            <div style="font-size:12px;color:var(--gray3);margin-bottom:8px;display:flex;align-items:center;gap:5px"><i class="ti ti-tree" style="font-size:13px"></i> Outdoor Stroll — Weather: 74°F, partly cloudy ✓ Perfect</div>
+            <div class="step-venue">
+              <div class="venue-img v-park">🌳</div>
+              <div class="venue-info">
+                <div class="venue-name">The High Line</div>
+                <div class="venue-type">Elevated Park · Chelsea to Hudson Yards</div>
+                <div class="venue-meta">
+                  <span class="venue-rating"><i class="ti ti-star-filled"></i> 4.9</span>
+                  <span class="venue-price">Free admission</span>
+                  <span class="venue-dist"><i class="ti ti-map-pin"></i> 1.45 miles of gardens</span>
+                </div>
+              </div>
+            </div>
+            <div class="step-action">
+              <button class="btn-book btn-book-primary"><i class="ti ti-route"></i> Get directions</button>
+              <button class="btn-book btn-book-alt"><i class="ti ti-camera"></i> Photo spots</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="day-header"><i class="ti ti-moon" style="vertical-align:-2px;margin-right:6px"></i>Evening — The Main Experience</div>
+
+        <div class="step">
+          <div class="step-timeline">
+            <span class="step-time">6:30 PM</span>
+            <div class="step-dot food"></div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-content">
+            <div style="font-size:12px;color:var(--gray3);margin-bottom:8px;display:flex;align-items:center;gap:5px"><i class="ti ti-glass-champagne" style="font-size:13px"></i> Pre-dinner drinks — Rooftop recommended (weather permitting)</div>
+            <div class="step-venue">
+              <div class="venue-img v-wine">🍷</div>
+              <div class="venue-info">
+                <div class="venue-name">230 Fifth Rooftop Bar</div>
+                <div class="venue-type">Rooftop Bar · Flatiron District</div>
+                <div class="venue-meta">
+                  <span class="venue-rating"><i class="ti ti-star-filled"></i> 4.5</span>
+                  <span class="venue-price">$$ · $18–$26/cocktail</span>
+                  <span class="venue-dist"><i class="ti ti-map-pin"></i> Empire State views</span>
+                </div>
+              </div>
+            </div>
+            <div class="step-action">
+              <button class="btn-book btn-book-primary"><i class="ti ti-calendar-plus"></i> Reserve table</button>
+              <button class="btn-book btn-book-alt"><i class="ti ti-map" style="font-size:11px"></i> View on map</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-timeline">
+            <span class="step-time">8:00 PM</span>
+            <div class="step-dot food"></div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-content">
+            <div style="font-size:12px;color:var(--gray3);margin-bottom:8px;display:flex;align-items:center;gap:5px"><i class="ti ti-tools-kitchen-2" style="font-size:13px"></i> Dinner — Fine dining, romantic ambiance</div>
+            <div class="step-venue">
+              <div class="venue-img v-romantic">🕯</div>
+              <div class="venue-info">
+                <div class="venue-name">One if by Land, Two if by Sea</div>
+                <div class="venue-type">American Cuisine · West Village · Est. 1972</div>
+                <div class="venue-meta">
+                  <span class="venue-rating"><i class="ti ti-star-filled"></i> 4.8</span>
+                  <span class="venue-price">$$$$ · $120–$180/person</span>
+                  <span class="venue-dist"><i class="ti ti-map-pin"></i> Aaron Burr's carriage house</span>
+                </div>
+              </div>
+            </div>
+            <div class="step-action">
+              <button class="btn-book btn-book-primary"><i class="ti ti-calendar-plus"></i> Book via OpenTable</button>
+              <button class="btn-book btn-book-alt"><i class="ti ti-menu-2"></i> View menu</button>
+              <button class="btn-book btn-book-alt"><i class="ti ti-heart"></i> Save</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="day-header"><i class="ti ti-stars" style="vertical-align:-2px;margin-right:6px"></i>Late Night — Memorable Finish</div>
+
+        <div class="step">
+          <div class="step-timeline">
+            <span class="step-time">10:30 PM</span>
+            <div class="step-dot"></div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-content">
+            <div style="font-size:12px;color:var(--gray3);margin-bottom:8px;display:flex;align-items:center;gap:5px"><i class="ti ti-eye" style="font-size:13px"></i> Night view — End on a high note</div>
+            <div class="step-venue">
+              <div class="venue-img v-hotel">🌃</div>
+              <div class="venue-info">
+                <div class="venue-name">Top of the Rock Observation Deck</div>
+                <div class="venue-type">Observation Deck · Rockefeller Center</div>
+                <div class="venue-meta">
+                  <span class="venue-rating"><i class="ti ti-star-filled"></i> 4.9</span>
+                  <span class="venue-price">$$ · $40/person</span>
+                  <span class="venue-dist"><i class="ti ti-map-pin"></i> 360° NYC views</span>
+                </div>
+              </div>
+            </div>
+            <div class="weather-alert">
+              <i class="ti ti-cloud-rain"></i>
+              <div><strong>Weather note:</strong> Slight chance of rain after 11 PM. SparkAi suggests arriving before 10:45 PM for the best clear-sky views. Backup option: <strong>Bar SixtyFive at Rockefeller</strong> (indoor views).</div>
+            </div>
+            <div class="step-action">
+              <button class="btn-book btn-book-primary"><i class="ti ti-ticket"></i> Buy tickets</button>
+              <button class="btn-book btn-book-alt"><i class="ti ti-exchange"></i> See backup option</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED VENUES -->
+<section class="venues-section">
+  <div class="section-header">
+    <div>
+      <div class="section-title">Trending <span>venues</span> right now</div>
+      <div class="section-subtitle">Hand-picked by our AI based on ratings, availability, and real-time user reviews.</div>
+    </div>
+    <a class="see-all" href="#">Browse all venues <i class="ti ti-arrow-right"></i></a>
+  </div>
+  <div class="venue-cards">
+    <div class="venue-card">
+      <div class="venue-card-img vc1">🏙
+        <div class="venue-card-tag">New York</div>
+      </div>
+      <div class="venue-card-body">
+        <div class="venue-card-name">The Rainbow Room</div>
+        <div class="venue-card-loc"><i class="ti ti-map-pin"></i> 30 Rockefeller Plaza, NYC</div>
+        <div class="venue-card-stars">
+          <i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i>
+        </div>
+        <div style="font-size:13px;color:var(--gray4);line-height:1.5">Iconic events venue atop 30 Rock with sweeping panoramic views. Ideal for weddings & galas.</div>
+        <div class="venue-card-footer">
+          <div class="venue-card-price">from <strong>$180</strong><span style="font-size:12px;color:var(--gray3)">/person</span></div>
+          <button class="btn-sm">Book now</button>
+        </div>
+      </div>
+    </div>
+    <div class="venue-card">
+      <div class="venue-card-img vc2">🌹
+        <div class="venue-card-tag">Los Angeles</div>
+      </div>
+      <div class="venue-card-body">
+        <div class="venue-card-name">Vibiana Downtown LA</div>
+        <div class="venue-card-loc"><i class="ti ti-map-pin"></i> 214 S Main St, Los Angeles</div>
+        <div class="venue-card-stars">
+          <i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-half-filled"></i>
+        </div>
+        <div style="font-size:13px;color:var(--gray4);line-height:1.5">A stunning restored 1876 cathedral turned event venue. Perfect for wedding ceremonies & receptions.</div>
+        <div class="venue-card-footer">
+          <div class="venue-card-price">from <strong>$95</strong><span style="font-size:12px;color:var(--gray3)">/person</span></div>
+          <button class="btn-sm">Book now</button>
+        </div>
+      </div>
+    </div>
+    <div class="venue-card">
+      <div class="venue-card-img vc3">🎊
+        <div class="venue-card-tag">Chicago</div>
+      </div>
+      <div class="venue-card-body">
+        <div class="venue-card-name">The Ivy Room</div>
+        <div class="venue-card-loc"><i class="ti ti-map-pin"></i> 220 N Green St, Chicago</div>
+        <div class="venue-card-stars">
+          <i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i>
+        </div>
+        <div style="font-size:13px;color:var(--gray4);line-height:1.5">Industrial-chic venue in River West. Beloved for corporate events, milestone parties & private dining.</div>
+        <div class="venue-card-footer">
+          <div class="venue-card-price">from <strong>$65</strong><span style="font-size:12px;color:var(--gray3)">/person</span></div>
+          <button class="btn-sm">Book now</button>
+        </div>
+      </div>
+    </div>
+    <div class="venue-card">
+      <div class="venue-card-img vc4">🌿
+        <div class="venue-card-tag">Miami</div>
+      </div>
+      <div class="venue-card-body">
+        <div class="venue-card-name">Nautilus Sonesta South Beach</div>
+        <div class="venue-card-loc"><i class="ti ti-map-pin"></i> 1825 Collins Ave, Miami Beach</div>
+        <div class="venue-card-stars">
+          <i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-half-filled"></i>
+        </div>
+        <div style="font-size:13px;color:var(--gray4);line-height:1.5">Art deco beachfront venue perfect for outdoor weddings, bachelorette parties, and group retreats.</div>
+        <div class="venue-card-footer">
+          <div class="venue-card-price">from <strong>$110</strong><span style="font-size:12px;color:var(--gray3)">/person</span></div>
+          <button class="btn-sm">Book now</button>
+        </div>
+      </div>
+    </div>
+    <div class="venue-card">
+      <div class="venue-card-img vc5">🥂
+        <div class="venue-card-tag">San Francisco</div>
+      </div>
+      <div class="venue-card-body">
+        <div class="venue-card-name">City Hall San Francisco</div>
+        <div class="venue-card-loc"><i class="ti ti-map-pin"></i> 1 Dr Carlton B Goodlett Pl</div>
+        <div class="venue-card-stars">
+          <i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i>
+        </div>
+        <div style="font-size:13px;color:var(--gray4);line-height:1.5">One of America's most magnificent Beaux-Arts buildings. A breathtaking backdrop for any ceremony.</div>
+        <div class="venue-card-footer">
+          <div class="venue-card-price">from <strong>$200</strong><span style="font-size:12px;color:var(--gray3)">/person</span></div>
+          <button class="btn-sm">Book now</button>
+        </div>
+      </div>
+    </div>
+    <div class="venue-card">
+      <div class="venue-card-img vc6">🌅
+        <div class="venue-card-tag">Austin</div>
+      </div>
+      <div class="venue-card-body">
+        <div class="venue-card-name">The Oasis on Lake Travis</div>
+        <div class="venue-card-loc"><i class="ti ti-map-pin"></i> 6550 Comanche Trail, Austin</div>
+        <div class="venue-card-stars">
+          <i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-half-filled"></i>
+        </div>
+        <div style="font-size:13px;color:var(--gray4);line-height:1.5">Multi-level deck restaurant with unmatched sunset views over Lake Travis. Perfect for outdoor events.</div>
+        <div class="venue-card-footer">
+          <div class="venue-card-price">from <strong>$55</strong><span style="font-size:12px;color:var(--gray3)">/person</span></div>
+          <button class="btn-sm">Book now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-header">
+    <div>
+      <div class="section-title">Loved by <span>event planners</span> everywhere</div>
+      <div class="section-subtitle">Real stories from people who turned their visions into unforgettable memories.</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <span style="font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:var(--navy)">4.9</span>
+      <div>
+        <div style="display:flex;gap:2px">
+          <i class="ti ti-star-filled" style="color:#f4b942;font-size:14px"></i>
+          <i class="ti ti-star-filled" style="color:#f4b942;font-size:14px"></i>
+          <i class="ti ti-star-filled" style="color:#f4b942;font-size:14px"></i>
+          <i class="ti ti-star-filled" style="color:#f4b942;font-size:14px"></i>
+          <i class="ti ti-star-filled" style="color:#f4b942;font-size:14px"></i>
+        </div>
+        <div style="font-size:12px;color:var(--gray3);margin-top:2px">12,400+ reviews</div>
+      </div>
+    </div>
+  </div>
+  <div class="test-grid">
+    <div class="test-card">
+      <div class="test-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></div>
+      <p class="test-text">"SparkAi planned our entire anniversary trip to Paris. It knew it was going to rain Tuesday and rerouted us to indoor venues automatically. Every restaurant it suggested was incredible."</p>
+      <div class="test-author">
+        <div class="test-avatar ta1">MK</div>
+        <div>
+          <div class="test-name">Maya & Kevin</div>
+          <div class="test-event">10th Anniversary · Paris, France</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></div>
+      <p class="test-text">"We had 85 guests for my daughter's wedding. SparkAi coordinated the venue, caterer, florist, and photographer all in one place. What would have taken months took 2 hours."</p>
+      <div class="test-author">
+        <div class="test-avatar ta2">DS</div>
+        <div>
+          <div class="test-name">Diane Summers</div>
+          <div class="test-event">Wedding Planning · Napa Valley, CA</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></div>
+      <p class="test-text">"Our company retreat for 40 people was flawless. SparkAi found a lodge that fit our budget, suggested team activities based on our group's interests, and handled every booking."</p>
+      <div class="test-author">
+        <div class="test-avatar ta3">JM</div>
+        <div>
+          <div class="test-name">Jason Mitchell</div>
+          <div class="test-event">Corporate Retreat · Asheville, NC</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2 class="cta-title">Your next <em>extraordinary</em><br>event starts here</h2>
+  <p class="cta-sub">Join 94,000+ people who let SparkAi handle the planning so they can focus on the memories.</p>
+  <div class="cta-actions">
+    <button class="btn-large btn-large-gold"><i class="ti ti-sparkles"></i> Start planning free</button>
+    <button class="btn-large btn-large-outline"><i class="ti ti-player-play"></i> Watch 2-min demo</button>
+  </div>
+  <div style="margin-top:28px;display:flex;align-items:center;justify-content:center;gap:24px">
+    <div style="display:flex;align-items:center;gap:6px;font-size:13px;color:rgba(255,255,255,0.45)"><i class="ti ti-check" style="color:var(--gold2)"></i> No credit card required</div>
+    <div style="display:flex;align-items:center;gap:6px;font-size:13px;color:rgba(255,255,255,0.45)"><i class="ti ti-check" style="color:var(--gold2)"></i> Free forever plan</div>
+    <div style="display:flex;align-items:center;gap:6px;font-size:13px;color:rgba(255,255,255,0.45)"><i class="ti ti-check" style="color:var(--gold2)"></i> Cancel anytime</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">
+        <div class="logo-icon">✦</div>
+        <div class="logo-text">Spark<span>Ai</span></div>
+      </div>
+      <p>The world's first AI-powered event planner with live weather intelligence, curated venues, and instant bookings — all in one place.</p>
+      <div style="margin-top:16px;display:flex;gap:12px">
+        <div style="background:rgba(255,255,255,0.06);padding:6px 14px;border-radius:8px;font-size:12px;color:rgba(255,255,255,0.4);border:1px solid rgba(255,255,255,0.08)">🍎 App Store</div>
+        <div style="background:rgba(255,255,255,0.06);padding:6px 14px;border-radius:8px;font-size:12px;color:rgba(255,255,255,0.4);border:1px solid rgba(255,255,255,0.08)">▶ Google Play</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <a class="footer-link" href="#">How it works</a>
+      <a class="footer-link" href="#">Pricing</a>
+      <a class="footer-link" href="#">AI itineraries</a>
+      <a class="footer-link" href="#">Venue directory</a>
+      <a class="footer-link" href="#">Weather AI</a>
+    </div>
+    <div class="footer-col">
+      <h4>Events</h4>
+      <a class="footer-link" href="#">Weddings</a>
+      <a class="footer-link" href="#">Corporate</a>
+      <a class="footer-link" href="#">Birthdays</a>
+      <a class="footer-link" href="#">Date nights</a>
+      <a class="footer-link" href="#">Group travel</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a class="footer-link" href="#">About us</a>
+      <a class="footer-link" href="#">Blog</a>
+      <a class="footer-link" href="#">Careers</a>
+      <a class="footer-link" href="#">Press</a>
+      <a class="footer-link" href="#">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 SparkAi Inc. All rights reserved. · Privacy · Terms · Cookies</p>
+    <div class="footer-socials">
+      <div class="social-btn"><i class="ti ti-brand-instagram"></i></div>
+      <div class="social-btn"><i class="ti ti-brand-twitter"></i></div>
+      <div class="social-btn"><i class="ti ti-brand-linkedin"></i></div>
+      <div class="social-btn"><i class="ti ti-brand-tiktok"></i></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.tag').forEach(t => {
+  t.addEventListener('click', () => t.classList.toggle('active'));
+});
+document.querySelectorAll('.event-card').forEach(c => {
+  c.addEventListener('click', function() {
+    const name = this.querySelector('.event-card-name').textContent;
+    sendPrompt('I want to plan a ' + name + ' — show me how SparkAi would build the full itinerary');
+  });
+});
+document.querySelector('.btn-plan').addEventListener('click', function() {
+  const sel = document.querySelector('.form-select').value;
+  const loc = document.querySelector('.form-input').value;
+  sendPrompt('Generate a full SparkAi itinerary for a ' + sel + ' in ' + loc + ' with weather integration, venue recommendations for each step, and booking options');
+});
+document.querySelector('.btn-search').addEventListener('click', function() {
+  const q = document.querySelector('.search-input').value;
+  if(q.trim()) sendPrompt('Plan this with SparkAi: ' + q);
+});
+document.querySelector('.btn-large-gold').addEventListener('click', () => {
+  sendPrompt('I want to start planning an event with SparkAi — walk me through the onboarding experience');
+});
+document.querySelector('.btn-large-outline').addEventListener('click', () => {
+  sendPrompt('Show me a quick demo of SparkAi planning a birthday party for 20 people in Miami');
+});
+</script>
+</body>
+</html>
